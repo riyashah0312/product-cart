@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+ 
+    <script>
+          var cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayProducts() {
+      document.body.innerHTML = "";
+
+      cart.map((el, i) => {
+        var div = document.createElement("div");
+
+        var image = document.createElement("img");
+        image.src = el.img;
+         image.style.width = "100px";
+    image.style.height = "100px";
+    image.style.objectFit = "cover";
+
+
+        var name = document.createElement("h3");
+        name.textContent = el.name;
+
+        var price = document.createElement("p");
+        price.textContent = "Price: " + (el.price * el.quantity);
+
+        var qty = document.createElement("p");
+        qty.textContent = "Quantity: " + el.quantity;
+
+        var incbtn = document.createElement("button");
+        incbtn.textContent = "+";
+        incbtn.addEventListener("click", function () {
+          el.quantity++;
+          updateCart();
+          displayProducts();
+        });
+
+        var decbtn = document.createElement("button");
+        decbtn.textContent = "-";
+        decbtn.addEventListener("click", function () {
+          if (el.quantity > 1) {
+            el.quantity--;
+            updateCart();
+            displayProducts();
+          }
+        });
+
+        var delbtn = document.createElement("button");
+        delbtn.textContent = "Delete";
+        delbtn.addEventListener("click", function () {
+          cart.splice(i, 1);
+          updateCart();
+          displayProducts();
+        });
+
+        div.append(image, name, price, qty, incbtn, decbtn, delbtn);
+        document.body.append(div);
+      });
+    }
+
+    function updateCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    displayProducts();
+   </script>
+</body>
+</html>
